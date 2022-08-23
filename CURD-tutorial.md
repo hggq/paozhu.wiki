@@ -43,7 +43,7 @@ Add or delete according to your needs，this compile command for mac os
 controller/testcurd.hpp source
 -------------------------------
 
-```
+```c++
 #include "orm.h"
 #include <chrono>
 #include <thread>
