@@ -18,7 +18,7 @@ begining config files
 5. select m 
 6. select cppcms database,input 1 and 2 this two tables,create orm files to models
 
-next curl program 
+next CURD program 
 1. create controller/testcurd.hpp file
 2. register method to common/reghttpmethod.hpp
 
