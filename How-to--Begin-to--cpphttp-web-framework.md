@@ -16,11 +16,17 @@ first config cli tool
 5. Configure project information,config/server.conf and config/mysqlorm.conf file,set to your server path info 
 6. Your must install mysql8.0.X and mysql-connector-c++-8.0.X,
    mac os: 
+
    brew install mysql 
+
    brew install mysql-connector-c++
+
    brew install boost
+
    brew install asio ,asio version >1.21.x
+
    brew install openssl@3
+
 
 5. g++ vendor/httpserver/cli/http_cli.cpp -o clihttp -std=c++20 -Ivendor/httpserver/include -lmysqlcppconn8
 
