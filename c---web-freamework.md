@@ -4,9 +4,9 @@ This framework uses the MVC pattern
 
 view directory html file template 
 
-controller directory controller file process url request method  （register for common/reghttpmethod.hpp ）
+controller directory, controller files process url request method  （register for common/reghttpmethod.hpp ）
 
-models directory orm files ,These files are created by cli,database to files， Currently supports mysql database
+models directory, orm files at there ,These files are created by cli,database to files， Currently supports mysql database
 
 How to:
 
