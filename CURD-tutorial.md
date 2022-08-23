@@ -22,7 +22,7 @@ next curl program
 1. create controller/testcurd.hpp file
 2. register method to common/reghttpmethod.hpp
 
-next view part，  all curd html template in cms directory,paths html->cpp->so
+next view part，  all curd html template in cms directory,compile paths html->cpp->so
 1. run clihttp
 2. select v
 3. select view files front number,create so file
