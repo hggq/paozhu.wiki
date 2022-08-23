@@ -36,6 +36,8 @@ two compiler httpserver
 5. run ./a.out 
 6. Open browser http://localhost:4444
 
-Welcome to cpphttp framework to bring you joy or good work
+Welcome to cpphttp framework to bring you joy and good work
 
 Good luck！
+
+See CRUD demo cpphttp  curd demo project
