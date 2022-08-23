@@ -28,7 +28,7 @@ two compiler httpserver
 -------------------------------
 1. config/server.conf and config/mysqlorm.conf config all right 
 2. http url path map to c++ function on common/reghttpmethod.hpp file
-3. contrl method files on controller directory
+3. control method files on controller directory
 4. compiler httpserver program
 
    g++ vendor/httpserver/example/testfork.cpp vendor/httpserver/src/server.cpp vendor/httpserver/src/request.cpp vendor/httpserver/src/unicode.cpp  -std=c++20 -lboost_filesystem -lssl -lcrypto -ldl -lssl -lcrypto -ldl -lz -Ivendor/httpserver/include -I/usr/local/opt/openssl/include -L/usr/local/opt/openssl/lib  -lmysqlcppconn8 models/sms/News.cpp  -Imodels -I models/include  models/Moduleauth.cpp vendor/httpserver/src/Clientpeer.cpp vendor/httpserver/src/WebSocketparse.cpp -Iwebsockets vendor/httpserver/src/gzip.cpp vendor/httpserver/src/datetime.cpp vendor/httpserver/src/urlcode.cpp -Icontroller -Icommon vendor/httpserver/src/mysqlpool.cpp vendor/httpserver/src/httpparse.cpp vendor/httpserver/src/httpsocommonapi.cpp vendor/httpserver/src/threadlocalvariable.cpp vendor/httpserver/src/threadpool.cpp vendor/httpserver/src/qrcode.cpp -lgd -lpng -lz -ljpeg -lfreetype -lm -lqrencode vendor/httpserver/src/send_email.cpp vendor/httpserver/src/base64.cpp models/cms/User.cpp models/cms/Article.cpp
