@@ -2,11 +2,11 @@ c++ quick development of web applications
 
 This framework uses the MVC pattern
 
-view directory html file template 
+The view directory stores the html template
 
-controller directory, controller files process url request method  （register for common/reghttpmethod.hpp ）
+The controller directory, controller files process url request method  （register for common/reghttpmethod.hpp ）
 
-models directory, orm files at there ,These files are created by cli,database to files， Currently supports mysql database
+The models directory, orm files at there ,These files are created by cli,database to files， Currently supports mysql database
 
 How to:
 
