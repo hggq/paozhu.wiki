@@ -23,7 +23,7 @@ first config cli tool
 
    brew install boost
 
-   brew install asio ,asio version >1.21.x
+   brew install asio ,asio version >1.21.x(on linux ubuntu https://launchpad.net/ubuntu/+source/asio download last)
 
    brew install openssl@3
 
