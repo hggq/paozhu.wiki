@@ -14,6 +14,7 @@ first config cli tool
 3. compiler cli command tool 
 4. mkdir tmp ,mkdir log directory
 5. Configure project information,config/server.conf and config/mysqlorm.conf file,set to your server path info 
+6. config/gcc.conf set your default compiler,This command compiles the template view and control file default compiler
 6. Your must install mysql8.0.X and mysql-connector-c++-8.0.X,
    mac os: 
 
