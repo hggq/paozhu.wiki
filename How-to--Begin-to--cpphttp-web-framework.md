@@ -28,7 +28,7 @@ first config cli tool
 
    brew install openssl@3 (ubuntu sudo apt install openssl libssl-dev)
 
-   (e.g use qr brew install gd qrencode)   
+   (e.g use qr brew install gd qrencode,ubuntu sudo apt install  libgd-dev libqrencode-dev)   
 
 5. g++ vendor/httpserver/cli/http_cli.cpp -o clihttp -std=c++20 -Ivendor/httpserver/include -lmysqlcppconn8
 
