@@ -22,11 +22,11 @@ first config cli tool
 
    brew install mysql-connector-c++
 
-   brew install boost
+   brew install boost (ubuntu sudo apt install libboost-all-dev)
 
-   brew install asio ,asio version >1.21.x(on linux ubuntu https://launchpad.net/ubuntu/+source/asio download last)
+   brew install asio ,asio version >1.21.x(on ubuntu https://launchpad.net/ubuntu/+source/asio download last)
 
-   brew install openssl@3
+   brew install openssl@3 (ubuntu sudo apt install openssl libssl-dev)
 
 
 5. g++ vendor/httpserver/cli/http_cli.cpp -o clihttp -std=c++20 -Ivendor/httpserver/include -lmysqlcppconn8
