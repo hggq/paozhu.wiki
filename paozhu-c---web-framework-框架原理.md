@@ -96,6 +96,6 @@ timeloop_num建议大于2，就是2秒间隔，一般5秒以上比较好。
 服务器往客户端推送 5秒左右可以了，目前是单线程运行，所以看自己业务。以后再加入多线程。
 
 
-[框架原理](https://github.com/hggq/paozhu/wiki/paozhu-c---web-framework-%25E6%25A1%2586%25E6%259E%25B6%25E5%258E%259F%25E7%2590%2586)
+[框架hello world输出](https://github.com/hggq/paozhu/wiki/paozhu-%E6%A1%86%E6%9E%B6hello-world)
 
 
