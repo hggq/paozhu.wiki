@@ -159,7 +159,7 @@ methodcallback.emplace("hello", temp);
 
 现在所有工作准备完毕。
 
-# 执行
+# 3、执行
 开始编译了
 在项目目录build里面
 
@@ -171,8 +171,11 @@ methodcallback.emplace("hello", temp);
 如果不重新加载，编译会出错，找到不到testhello.cpp实现文件，但是testhello.h 是自动加上的
 
 执行
+
 cmake ..
+
 后再重新
+
 make
 
 完成后
@@ -220,4 +223,3 @@ testhello.cpp
 里面的内容了
  
  
-
