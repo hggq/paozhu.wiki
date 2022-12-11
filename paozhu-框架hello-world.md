@@ -170,12 +170,15 @@ methodcallback.emplace("hello", temp);
 
 如果不重新加载，编译会出错，找到不到testhello.cpp实现文件，但是testhello.h 是自动加上的
 
-执行cmake ..后
-再重新make
+执行
+cmake ..
+后再重新
+make
 
 完成后
 
 cd .. 
+
 退回 根目录
 
 sudo ./bin/paozhu
