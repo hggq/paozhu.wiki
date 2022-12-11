@@ -93,7 +93,7 @@ peer->output=" Hello world! 🧨 Paozhu c++ web framework ";
 
 这个函数是 url访问时候调用我们刚才建立的testhello函数。
 
-# 2.注册函数
+# 2、注册函数
 
 我们到common目录，没有pre结尾那个，因为不用验证、没有权限，我们这个helloworld任何人都可以用浏览器看的。
 
