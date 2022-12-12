@@ -55,6 +55,7 @@ sudo apt install g++-10
 
 安装依赖库
 ```shell
+sudo apt install brotli 
 sudo apt install libgd-dev
 sudo apt install qrencode libqrencode-dev
 
