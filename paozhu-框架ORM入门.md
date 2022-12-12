@@ -20,7 +20,7 @@ paozhu 特色是动态生成 orm 文件，这样不需要c++最新特性，实�
 mysql>create database cppcms default character set utf8mb4 collate utf8mb4_general_ci;
 
 查看数据库是不是创建了
-myql> show databases;
+mysql> show databases;
 ```c++
 +--------------------+
 | Database           |
