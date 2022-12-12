@@ -73,7 +73,7 @@ login.html 文件内容
 
 include_sub("home/header",obj); 
 
-说明还包括一个字页面，我们再在view创建一个字页面目录home 
+说明还包括一个子页面，我们再在view创建一个子页面目录home 
 
 view
 - home
