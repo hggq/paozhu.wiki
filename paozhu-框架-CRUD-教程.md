@@ -5,7 +5,7 @@ paozhu 做为 c++ web framework 框架，curd是核心功能，现在我我们�
 前面经过orm入门，view入门，那么我们可以正式做一个演示，学完curd你就可以写业务代码，算新手毕业，去实现自己业务。
 
 # 1、创建控制器
-我到controller目录
+我们到controller目录
 分别在include和src创建
 
 testcurd.h
@@ -87,9 +87,9 @@ testcurd.cpp
 
 ```
 
-peer->view 就是显示登录页面 可以查看view试图教程，login/login 就是login目录下login.html文件，真实是
+peer->view 就是显示登录页面 可以查看view视图教程，login/login 就是login目录下login.html文件，真实是
 viewsrc/view/login/login.cpp文件。
-我我们使用了paozhu_cli 转化为cpp 文件了。
+我们使用了paozhu_cli 转化为cpp 文件了。
 
 根目录运行
 
@@ -636,5 +636,3 @@ make
 http://localhost/testview 
 
 可以看到视图内容了
-
-
