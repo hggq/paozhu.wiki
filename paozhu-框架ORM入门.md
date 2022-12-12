@@ -48,11 +48,12 @@ mysql> source /home/hzq/paozhu-1.0.1/conf/cppcms.sql;
 
 这是一个终端程序
 
+```shell
 ./bin/paozhu_cli  model ｜ view | viewtocpp | control   
 
  🎉 Welcome to use cli to manage your MVC files。
 (m)model (v)view (f)viewtocpp or (c)control,x or q to exit[input m|v|f|c|]:
-
+```
 
 显示这个
 
@@ -60,6 +61,7 @@ mysql> source /home/hzq/paozhu-1.0.1/conf/cppcms.sql;
 
 下载我们用model 所有输入m
 
+```shell
 (m)model (v)view (f)viewtocpp or (c)control,x or q to exit[input m|v|f|c|]:m
 
  🍄 current path: /home/hzq/paozhu-1.0.1
@@ -78,11 +80,12 @@ mysql> source /home/hzq/paozhu-1.0.1/conf/cppcms.sql;
  
 select db index:
 
-
+```
 让我们选择数据库
 
 选择5就是刚才导入的，其他还没导入。为什么有两个相同，因为分读写链接，第一个默认是读，第二个是写。
 
+```shell
 select db index:5
 
 create cppcms table to models 🚀 
@@ -97,6 +100,7 @@ Select number to update orm basefile,a to update all, x to quit.
 
 input table index number to update, e(x)it (r)eload dbconfig (a)ll :
 
+```
 
 是否生成所有orm文件
 
@@ -104,6 +108,7 @@ input table index number to update, e(x)it (r)eload dbconfig (a)ll :
 
 以后可以选择 数字 1 或2 
 
+```shell
 input table index number to update, e(x)it (r)eload dbconfig (a)ll :a
 
 create article table to models 🚗
@@ -118,8 +123,11 @@ create user table to models 🚗
  
 input table index number to update, e(x)it (r)eload dbconfig (a)ll :x
 
+```
 
 两次X退出
+
+```shell
 
 ls models/
 
@@ -133,6 +141,7 @@ ls models/cms/include/
 
 Article.h  User.h
 
+```
 orm.h是总文件，我们使用使用只要包含这个就可以了
 
 orm目录，是orm基础文件。
@@ -302,5 +311,3 @@ sql result
 sql:SELECT * FROM user WHERE name='admin' limit 1
 
 found:admin
-
-
