@@ -54,12 +54,13 @@ sudo apt install g++-10
 ```
 
 安装依赖库
+```shell
 sudo apt install libgd-dev
 sudo apt install qrencode libqrencode-dev
 
 sudo apt-get install openssl libssl-dev
 sudo apt install libasio-dev  //可能是旧版，下面安装是新版
-
+```
 如果是ubuntu22.04 可能asio比较新，但是还是安装1.22.1以上，主要是我们开启协程
 
 
