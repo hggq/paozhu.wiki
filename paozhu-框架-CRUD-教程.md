@@ -427,6 +427,13 @@ namespace http
 
 ```
 
+ std::string username = client.post["username"].to_string();
+
+ std::string password = client.post["password"].to_string();
+
+就是页面提交post过来两个值username和password 对应login/login.html里面form表单字段
+
+
 users.getUserid() 和 users.data.userid 一样的，就是返回这个值。
 
 client.session["userid"] = users.getUserid();
