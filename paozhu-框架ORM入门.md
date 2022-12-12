@@ -233,7 +233,7 @@ orm 是命名空间，cms是数据库标签，在mysqlorm.conf 里面标注，�
 User是表名，第一个字母大写，sql操作是链式操作。
 最后拼装sql。有一个字符安全过滤函数。
 
-sqlstring 是拼装好的sql语句，然后发给mysql线程池，选择一个链接，然后返回数据，第一行记录会在
+sqlstring 是拼装好的sql语句，然后发给mysql链接池，选择一个链接，然后返回数据，第一行记录会在
 users.data;
 
  完整记录在users.record 这是一个vector数组。
