@@ -81,7 +81,7 @@ select db index:
 
 让我们选择数据库
 
-选择5就是刚才导入的，其他还没导入。
+选择5就是刚才导入的，其他还没导入。为什么有两个相同，因为分读写链接，第一个默认是读，第二个是写。
 
 select db index:5
 
@@ -302,4 +302,5 @@ sql result
 sql:SELECT * FROM user WHERE name='admin' limit 1
 
 found:admin
+
 
