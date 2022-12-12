@@ -11,6 +11,8 @@ paozhu 特色是动态生成 orm 文件，这样不需要c++最新特性，实�
     
 我们安照conf/mysqlorm.conf 文件配置数据库
 
+测试数据库文件在conf目录，有几个sql文件
+
 # 2、先介绍cppcms数据库配置
 
 创建cppcms数据库utf8mb4_general_ci 数据字符集
@@ -311,3 +313,5 @@ sql result
 sql:SELECT * FROM user WHERE name='admin' limit 1
 
 found:admin
+
+
