@@ -88,6 +88,10 @@ User.cpp
 	  }
 
 ```
+加入引用定义文件
+```c++
+#include "cms/include/articlebase.h"
+```
 
 gettoparticle 方法业务代码我们定义好了
 
@@ -168,6 +172,7 @@ namespace http
       }
 }
 ```
+
 
 实现代码是一样的
 
