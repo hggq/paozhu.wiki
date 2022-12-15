@@ -1,6 +1,6 @@
 #linux 环境配置
 
-本人cmake 不是在行，没有配出asio与boost asio 共存CMakeLists.txt
+不知道怎么设置cmake，没有配出asio与boost asio 共存CMakeLists.txt
 
 如果你安装了boost asio 那么需要指定独立的asio地址，把独立asio放到paozhu项目下面,后面讲这么拷贝。
 
@@ -15,9 +15,7 @@ asio
 类似这样子
 
 现在CMakeLists.txt 在mac os没有问题但是我按照mac指定目录在linux没有作用。
-如果知道怎么配置可以告诉我
-
-
+如果知道怎么配置可以告诉我，目前我只使用这种方式独立使用asio,因为asio需要，新版兼容openssl3.0
 
 #安装 gcc
  
