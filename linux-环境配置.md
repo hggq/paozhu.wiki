@@ -2,7 +2,17 @@
 
 本人cmake 不是在行，没有配出asio与boost asio 共存CMakeLists.txt
 
-如果你安装了boost asio 那么需要把boost里面asio.hpp和boost/asio 目录重新命名下，或移动其他地方
+如果你安装了boost asio 那么需要指定独立的asio地址，把独立asio放到paozhu项目下面,后面讲这么拷贝。
+
+vendor
+
+view
+
+asio
+ - asio.hpp
+ - asio
+
+类似这样子
 
 现在CMakeLists.txt 在mac os没有问题但是我按照mac指定目录在linux没有作用。
 如果知道怎么配置可以告诉我
@@ -40,13 +50,6 @@ sudo apt install g++-10
 
  $ sudo apt install libboost-filesystem-dev
 ```
-//**<font color=red>如果编译不过,默认用boost 的asio ,把boost的asio删除</font>**
-
-//maybe neet delete boost.asio
-
-//sudo rm /usr/include/boost/asio.hpp
-//sudo rm -Rf /usr/include/boost/asio
-
 
 ```shell
  $ sudo apt install git
@@ -63,7 +66,6 @@ sudo apt-get install openssl libssl-dev
 sudo apt install libasio-dev  //可能是旧版，下面安装是新版
 ```
 如果是ubuntu22.04 可能asio比较新，但是还是安装1.22.1以上，主要是我们开启协程
-
 
 独立安装asio 1.22.1
 
@@ -104,6 +106,13 @@ int main(){
 }
 ```
 
+**把独立asio拷到框架目录下面**
+
+```shell
+mkdir /home/root/paozhu/asio //注意你下载框架地址
+cp -R /usr/include/asio /home/root/paozhu/asio/
+cp /usr/include/asio.hpp /home/root/paozhu/asio/
+```
 安装mysql8
 
 参考
