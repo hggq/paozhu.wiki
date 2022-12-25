@@ -159,8 +159,173 @@ login/login.html 文件内容
 
 
 ```
+# 2.1、 登录提交页面
 
-# 2、curd完整内容说明
+```c++
+   std::string articleloginpost(std::shared_ptr<httppeer> peer)
+   {
+      // step2
+      // get login/login post field
+      httppeer &client = peer->getpeer();
+      std::string username = client.post["username"].to_string();
+      std::string password = client.post["password"].to_string();
+
+      auto users = orm::cms::User();
+      std::string md5string;
+ 
+      try
+      {
+         md5string = md5(password);
+         users.where("name=", username).whereAnd("password=", md5string).limit(1).fetch();
+         // view orm create sql
+         // client<<"<p>"<<users.sqlstring<<"</p>";
+         if (users.getUserid() > 0)
+         {
+            // save session,other page get  int userid= client.session["userid"].to_int();
+            client.session["userid"] = users.getUserid();
+            client.save_session();
+            client.goto_url("/cms/list");
+            return "";
+         }
+         else
+         {
+            client.goto_url("/cms/login",3,"用户名或密码错误！");
+            return "";
+         }
+      }
+      catch (std::exception &e)
+      {
+         client << "<p>" << e.what() << "</p>";
+         return "";
+      }
+
+      return "";
+   }
+```
+
+ 
+httppeer &client = peer->getpeer(); //为取得原始指针方便重载
+
+username password	是view/login/login.html里面的表单字段 
+
+to_string 表示转为字符串
+
+      std::string username = client.post["username"].to_string();
+      std::string password = client.post["password"].to_string();
+ 
+      auto users = orm::cms::User();
+      std::string md5string;
+
+
+orm::cms::User(); 表示 数据模型表
+
+std::string md5string;
+
+md5string = md5(password);
+
+就是md5加密
+
+```c++
+users.where("name=", username).whereAnd("password=", md5string).limit(1).fetch();
+```
+数据模型表操作数据库，使用链操作where("name=", username) 和 where("name", username)一样，后面会讲怎么拼接，不过要注意安全，防sql注入。
+
+我们可以观察 users.sqlstring 拼接好的字符串
+
+users.data 是一个struct 数据对象，里面成员跟数据库字段名字一一对应
+
+users.getUserid() 和users.data.userid 同样的，目前设计为public 
+
+数据库表名 users 里面必须有userid这个字段，最好每个表有一个自增字段
+
+```c++
+client.session["userid"] = users.getUserid();
+client.save_session();
+```
+
+client.session["userid"]保存到文件里面，有一个sessionid自带的cookie，这样下一个页面就自动获取session内容了。也可以实现页面权限，如果其他页面没有取到这个值，表示没有登录或没有权限。
+
+client.save_session();是保存动作
+
+gotu_url是表示跳转这个页面。
+
+
+# 2.2、文章内容列表页面
+
+```c++
+   std::string articlelist(std::shared_ptr<httppeer> peer)
+   {
+      // step3 content list
+      httppeer &client = peer->getpeer();
+      int userid = client.session["userid"].to_int();
+      if (userid == 0)
+      {
+         // client.goto_url("/cms/login");
+         client.val["msg"] = "<a href=\"/cms/login\">Please login </a>";
+      }
+
+      auto articles = orm::cms::Article();
+
+      int page = client.get["page"].to_int();
+      if (page < 0)
+      {
+         page = 0;
+      }
+      page = page * 20;
+      articles.where("isopen=1").order(" aid desc ").limit(page, 20).fetch();
+      // 也可以直接返回OBJ_VALUE 对象; 不过正常业务会要处理下结果集
+      // You can also return the OBJ_VALUE object directly; but normal business process will need to process the result set
+      client.val["list"].set_array();
+      if (articles.size() > 0)
+      {
+         for (auto &bb : articles)
+         {
+
+            OBJ_ARRAY item;
+            item["aid"] = bb.aid;
+            item["title"] = bb.title;
+            item["createtime"] = bb.createtime;
+            item["summary"] = bb.summary;
+            // client<<"<p><a href=\"/cms/show?id="<<bb.aid<<"\">"<<bb.title<<"</a>  "<<bb.createtime<<" </p>";
+            client.val["list"].push(std::move(item));
+         }
+      }
+
+      peer->view("cms/list");
+      return "";
+   }
+```
+
+client.session["userid"].to_int();
+
+表示 上一个页面保存的userid 转为int类型
+
+client.get["page"].to_int();
+
+
+client.get 表示取得url地址的值 比如 /cms/list?page=2 
+
+client.get["page"].to_int();
+
+那么就是 page等于2  表示第二页
+
+articles.where("isopen=1").order(" aid desc ").limit(page, 20).fetch();
+
+就是加上偏移20，每个页面20条内容标题，后面那个20表示在这个偏移上取回多少条内容
+
+
+ for (auto &bb : articles)
+
+就是把 articles 取回的内容循环取出来处理，我们是显示到 视图里面。
+
+ client.val["list"].set_array();
+
+保存到这个变量里面，是一个数组变量，视图里面再取这个值就可以了
+
+
+
+
+# 3、curd完整内容说明
 
 testcurd.cpp 完整代码
 -----------------------
@@ -427,57 +592,9 @@ namespace http
 
 ```
 
- std::string username = client.post["username"].to_string();
-
- std::string password = client.post["password"].to_string();
-
-就是页面提交post过来两个值username和password 对应login/login.html里面form表单字段
 
 
-users.getUserid() 和 users.data.userid 一样的，就是返回这个值。
-
-client.session["userid"] = users.getUserid();
-
-            client.save_session();
-
-            client.goto_url("/cms/list");
-
-我们把userid 保存到session里面，这样，下一个页面我们可以在取里面的值，实现页面权限，如果其他页面没有取到这个值，表示没有登录或没有权限。
-
- client.save_session();
-
-表示真正保存起来。
-
-goto_url表示 要到 http://www.xxx.com/cms/list  这个地址
-
-
-client.session["userid"].to_int();
-
-表示 上一个页面保存的userid 转为int类型
-
-client.get["page"].to_int();
-
-
-client.get 表示取得url地址的值 比如 /cms/list?page=2 
-
-client.get["page"].to_int();
-
-那么就是 page等于2  表示第二页
-
-articles.where("isopen=1").order(" aid desc ").limit(page, 20).fetch();
-
-就是加上偏移20，每个页面20条内容标题，后面那个20表示在这个偏移上取回多少条内容
-
-
- for (auto &bb : articles)
-
-就是把 articles 取回的内容循环取出来处理，我们是显示到 视图里面。
-
- client.val["list"].set_array();
-
-保存到这个变量里面，是一个数组变量，视图里面再取这个值就可以了
-
-# 3、视图内容介绍
+# 4、视图内容介绍
 
 view/cms/list.html
 
@@ -541,7 +658,7 @@ a.second["aid"].to_string()
 
 其它内容看看是不是有不明白的地方，可以提问。
 
-# 4、函数注册
+# 5、函数注册
 
 别忘了，我们要做一个urlpath映射挂载
 
@@ -614,7 +731,7 @@ namespace http
 
 
 
-# 5、编译
+# 6、编译
 
 一切准备就绪了，我们开始编译
 
