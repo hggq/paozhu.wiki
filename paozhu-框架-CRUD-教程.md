@@ -636,3 +636,4 @@ make
 http://localhost/testview 
 
 可以看到视图内容了
+![cmspreview](https://www.paozhu.org/images/cmslist.jpg)
