@@ -633,7 +633,7 @@ make
 
 用浏览器打开
 
-http://localhost/testview 
+http://localhost/cms/list 
 
 可以看到视图内容了
 ![cmspreview](https://www.paozhu.org/images/cmslist.jpg)
