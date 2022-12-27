@@ -67,6 +67,8 @@ sudo apt install libasio-dev  //可能是旧版，下面安装是新版
 
 独立安装asio 1.22.1
 
+可以从asio官方下载，解压然后把include目录 拷到项目根目录并命名为asio
+
 打开按道理应该像gcc11一样可以 直接安装，我们可以手工安装包，打开下面网址, 1:1.22.1-1 点击前面小三角箭头
 https://launchpad.net/ubuntu/+source/asio
 
@@ -203,66 +205,34 @@ mysql -u root -p
 可以登陆了
 
 
-安装mysql c++链接
-默认安装上旧版，没有mysqlx 
-所以先要安装
 
-Down load install last mysql apt config file
-
-https://repo.mysql.com/mysql-apt-config_0.8.24-1_all.deb
-参考
-https://zhuanlan.zhihu.com/p/356038056
-
-打开网址 open url
-https://repo.mysql.com/
-
-
-我们下载，也可以下载最新日期的
-https://repo.mysql.com/mysql-apt-config_0.8.24-1_all.deb
-```shell
-sudo dpkg -i mysql-apt-config_0.8.22-1_all.deb
-```
-第二个MySQL Tools 链接 Enabled，选择ok
-```shell
-MySQL Server & Cluster (Currently selected: mysql-8.0) 
-MySQL Tools & Connectors (Currently selected: Enabled) 
-MySQL Preview Packages (Currently selected: Disabled) 
-```
-
-```shell
-sudo apt-get update
-```
-安装c++ mysql 链接库
-```shell
-sudo apt-get install libmysqlcppconn-dev
-```
-安装目录应该在 /usr/include/mysql-cppconn-8
-
-```shell
-find /usr -name *cppconn*
-```
 我们写一个测试文件验证下
 ```shell
-g++ testmysql.cpp -I/usr/include/mysql-cppconn-8 -std=c++14 -lmysqlcppconn8 
+g++ mysqltest.cpp -std=c++20  -I/usr/include/mysql -lmysqlclient
 ```
 
-testmysql.cpp
+mysqltest.cpp
 
 ```c++
-
+#include <memory>
 #include <iostream>
-#include <mysqlx/xdevapi.h>
+#include "mysql.h"
 using std::cout;
 using std::endl;
-using std::vector;
-using namespace mysqlx;
+
 
 int main() {
-        // 默认的安装方式端口一定是33060，不是3306，mysql默认是3306
-        SessionSettings option("127.0.0.1", 33060,"root", "123456");
-        Session sess(option);
+        // 默认的安装方式端口是3306
+        std::unique_ptr<MYSQL, decltype(&mysql_close)> conn(new MYSQL, &mysql_close);
+        mysql_init(conn.get()); 
+if(!mysql_real_connect(conn.get(),"127.0.0.1","root","12345678","mysql",3306,NULL,0))
+            {
+                std::cout<<"mysql db link error!"<<std::endl;
+                std::cout<<mysql_error(conn.get())<<std::endl;
+            } 
         cout <<"Done!" <<endl;   
 }
+
 ```
 
 现在已经安装完成所有需要基础软件
