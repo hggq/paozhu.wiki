@@ -1,16 +1,16 @@
 # paozhu 框架 CRUD 教程
 
-paozhu 做为 c++ web framework 框架，curd是核心功能，现在我我们看看怎么使用curd
+paozhu 做为 c++ web framework 框架，crud是核心功能，现在我我们看看怎么使用crud
 
-前面经过orm入门，view入门，那么我们可以正式做一个演示，学完curd你就可以写业务代码，算新手毕业，去实现自己业务。
+前面经过orm入门，view入门，那么我们可以正式做一个演示，学完crud你就可以写业务代码，算新手毕业，去实现自己业务。
 
 # 1、创建控制器
 我们到controller目录
 分别在include和src创建
 
-testcurd.h
+testcrud.h
 
-testcurd.cpp
+testcrud.cpp
 
 两个文件
 
@@ -18,13 +18,13 @@ testcurd.cpp
 controller
 
 - src
-  - testcurd.cpp
+  - testcrud.cpp
 - include
-  - testcurd.h
+  - testcrud.h
 
 
 
-## testcurd.h
+## testcrud.h
 -------------
 
 
@@ -68,11 +68,11 @@ articleadd  articleaddpost  是添加新文章页面和接受提交内容
 articledelete 就是删除文章
 
 
-一个完整curd 就是这些，可以根据自己业务添加字段或添加其它功能。
+一个完整crud 就是这些，可以根据自己业务添加字段或添加其它功能。
 
 接下来我们要实现业务代码了
 
-testcurd.cpp
+testcrud.cpp
 -----------------------
 
 
@@ -325,9 +325,9 @@ articles.where("isopen=1").order(" aid desc ").limit(page, 20).fetch();
 
 
 
-# 3、curd完整内容说明
+# 3、crud完整内容说明
 
-testcurd.cpp 完整代码
+testcrud.cpp 完整代码
 -----------------------
 
 ```c++
@@ -337,7 +337,7 @@ testcurd.cpp 完整代码
 #include "md5.h"
 #include "func.h"
 #include "httppeer.h"
-#include "testcurd.h"
+#include "testcrud.h"
 namespace http
 {
 
@@ -677,7 +677,7 @@ common/reghttpmethod.hpp
 #endif // defined(_MSC_VER) && (_MSC_VER >= 1200)
 
 #include "httppeer.h"
-#include "testcurd.h"
+#include "testcrud.h"
 
 namespace http
 {
@@ -721,7 +721,7 @@ namespace http
 ```
 
 记得包含文件
-#include "testcurd.h"
+#include "testcrud.h"
 
 你有其他挂载，可以在里面添加，不要跟我一样也行。
 
