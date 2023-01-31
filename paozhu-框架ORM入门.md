@@ -239,7 +239,7 @@ auto users = orm::cms::User();
 
 users.where("name","admin").limit(1).fetch();
 
-orm 是命名空间，cms是数据库标签，在mysqlorm.conf 里面标注，用来隔离orm文件，这样数据库和另一个数据表名相同不会冲突。
+orm 是命名空间，cms是数据库标签，在conf/orm.conf 里面标注，用来隔离orm文件，这样数据库和另一个数据表名相同不会冲突。
 
 User是表名，第一个字母大写，sql操作是链式操作。
 最后拼装sql。有一个字符安全过滤函数。
