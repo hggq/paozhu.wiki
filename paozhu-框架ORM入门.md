@@ -9,7 +9,7 @@ paozhu 特色是动态生成 orm 文件，这样不需要c++最新特性，实�
     进入mysql数据库控制台,
     如mysql -u root -p
     
-我们安照conf/orm.conf 文件配置数据库
+我们按照conf/orm.conf 文件配置数据库
 
 测试数据库文件在conf目录，有几个sql文件
 
