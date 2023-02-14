@@ -123,6 +123,7 @@ https://naturetrible.blog.csdn.net/article/details/122030359
 sudo apt-get install mysql-server
 sudo apt-get install mysql-common
 sudo apt-get install mysql-client
+sudo apt-get install libmysqlclient-dev
 
 sudo service mysql status # 查看服务状态
 sudo service mysql start # 启动服务
