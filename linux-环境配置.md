@@ -202,7 +202,7 @@ select host,user,authentication_string from user;
 如果可以我们退出
 
 mysql -u root -p 
-输入123456
+输入12345678
 可以登陆了
 
 
