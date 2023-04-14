@@ -82,7 +82,7 @@ Package files
     libasio-doc_1.22.1-1_all.deb (182.1 MiB)
 ```
 
-https://launchpad.net/ubuntu/+archive/primary/+files/libasio-dev_1.22.1-1_all.deb
+wget https://launchpad.net/ubuntu/+archive/primary/+files/libasio-dev_1.22.1-1_all.deb
 
  sudo dpkg -i libasio-dev_1.22.1-1_all.deb 
 
@@ -167,7 +167,7 @@ mysql -u debian-sys-maint -p
 ``` 
 创建root用户
 ```shell
- create user 'root'@'%' identified by '123456';
+ create user 'root'@'%' identified by '12345678';
 ```
  授权
 ```shell
@@ -176,10 +176,10 @@ mysql -u debian-sys-maint -p
 刷新权限
  FLUSH PRIVILEGES
 
-修改密码，注意如果是生产环境不要用123456
+修改密码，注意如果是生产环境不要用12345678
 ```shell
- ALTER user 'root'@'localhost' IDENTIFIED BY '123456';
- ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '123456';
+ ALTER user 'root'@'localhost' IDENTIFIED BY '12345678';
+ ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '12345678';
 ```
 我们去验证是不是设置上密码了
 
