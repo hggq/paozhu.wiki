@@ -220,5 +220,5 @@ psy::json_decode(new_depout_data, jsondep_str);
 
 http://www.xxx.com/testjsonreflect
 
-![json](https://paozhu.org/docs/images/reflectjson.jpg)
+![json](https://paozhu.org/images/reflectjson.jpg)
 
