@@ -208,10 +208,10 @@ std::string testjsonreflect(std::shared_ptr<httppeer> peer)
 } // namespace http
 ```
 
-我们先把数组转为树，然后测试
-先std::string jsondep_str = psy::json_encode(depout_data); 编码 
-然后 在用这个 jsondep_str 解码到新的对象
-psy::json_decode(new_depout_data, jsondep_str);
+我们先把数组转为树，然后测试对象编码为JSON字符串  
+先std::string jsondep_str = psy::json_encode(depout_data);    
+然后 在用这个 jsondep_str 解码到新的对象  
+psy::json_decode(new_depout_data, jsondep_str);  
 
 然后我们再次 编码 std::string jsondep_str_temp = psy::json_encode(new_depout_data);
 
