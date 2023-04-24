@@ -10,7 +10,7 @@ std::string json_encode(std::vector&lt;obj&gt;)
 表示把对象编码为JSON 支持数组或单个对象
 
 int json_encode(obj,json_string)  
-int json_encode(std::vector<obj>,json_string)
+int json_encode(std::vector&lt;obj&gt;,json_string)
 
 表示解码JSON字符串到对象  
 
