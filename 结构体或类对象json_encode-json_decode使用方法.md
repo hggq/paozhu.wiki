@@ -5,7 +5,7 @@ C++ 没有内置对象到JSON字符串，也没有JSON字符串到对象，Paozh
 框架提供了 json_encode json_decode两个函数操作 结构体或类对象
 
 std::string json_encode(obj)  
-std::string json_encode(std::vector<obj>)   
+std::string json_encode(std::vector&lt;obj&gt;)   
 
 表示把对象编码为JSON 支持数组或单个对象
 
