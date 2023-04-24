@@ -91,7 +91,7 @@ struct department_listoutjson_t
 #endif
 
 ```
-`//@reflect json` 是框架分析使用提取标志，必须是这个开头的struct或class,不然不起作用。
+`//@reflect json` 是框架分析源码提取标志，必须是这个开头的struct或class,不然不起作用。
 
 我们创建两个结构体，后面一个还嵌套一个，这样方便业务代码操作
 to_json from_json 是测试框架分析源代码是不是正确跳过这些函数
