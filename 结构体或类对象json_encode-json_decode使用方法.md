@@ -1,15 +1,15 @@
-C++ 没有内置 对象到JSON字符串 也没有JSON字符串到 对象Paozhu框架提供 这个两个转换一个类库。
+C++ 没有内置对象到JSON字符串，也没有JSON字符串到对象，Paozhu框架提供这个两个转换类库。
 
 使用方法
 ----------------
 框架提供了 json_encode json_decode两个函数操作 结构体或类对象
 
-std::string json_encode(obj) 
-std::string json_encode(std::vector<obj>)  
+std::string json_encode(obj)  
+std::string json_encode(std::vector<obj>)   
 
 表示把对象编码为JSON 支持数组或单个对象
 
-int json_encode(obj,json_string) 
+int json_encode(obj,json_string)  
 int json_encode(std::vector<obj>,json_string)
 
 表示解码JSON字符串到对象  
