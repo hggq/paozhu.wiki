@@ -19,6 +19,11 @@ paozhu 特色是动态生成 orm 文件，这样不需要c++最新特性，实�
 
 建议所有文件都用utf8.
 
+mysql> show databases;  
+如果有就数据库cppcms可以删除.
+
+mysql> DROP DATABASE IF EXISTS cppcms;
+
 mysql>create database cppcms default character set utf8mb4 collate utf8mb4_general_ci;
 
 查看数据库是不是创建了
