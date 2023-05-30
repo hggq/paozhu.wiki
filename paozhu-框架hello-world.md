@@ -6,41 +6,15 @@
 
 # 1、到controller目录
 
-include 创建 h头文件
+ 
 src 创建 cpp文件
 
 controller
-   - include
-      -  testhello.h
    - src
       -  testhello.cpp
         
 大概这样子
          
-testhello.h 文件内容
------------------------
-```c++
-#pragma once
-#include <chrono>
-#include <thread>
-#include "httppeer.h"
-
-namespace http
-{
-    std::string testhello(std::shared_ptr<httppeer> peer);
-}
-```
-
-#include "httppeer.h" 引入链接智能指针。
-
-在http命名空间
-
-testhello 是我们建一个函数，等会要注册到接入点。
-
-返回值有用，以后高级应用讲到，现在先返回空。
-
-定义完头文件。
-
 testhello.cpp
 -----------------
 
@@ -51,7 +25,7 @@ testhello.cpp
 #include "testhello.h"
 namespace http
 {
-
+      //@urlpath(null,hello)
       std::string testhello(std::shared_ptr<httppeer> peer)
       {
             httppeer &client = peer->getpeer();
@@ -62,8 +36,11 @@ namespace http
 
 }
 ```
+`namespace http` 是命名空间
 
-头部我们引入 testhello.h 文件
+`//@urlpath(null,hello)` 是注解提取提示，null表示没有前置执行，地址是hello,也就是说`http://localhost/hello`
+
+头部我们引入 testhello.h 文件,不用手动创建，等会我们执行cmake .. 时候自动创建
 
 然后还是在http空间
 
@@ -89,94 +66,34 @@ peer->output=" Hello world! 🧨 Paozhu c++ web framework ";
 
 这样我们创建完helloworld输出了
 
-最后一步是注册到输出数组函数里面
-
 这个函数是 url访问时候调用我们刚才建立的testhello函数。
 
-# 2、注册函数
+# 2、预编译
 
-我们到common目录，没有pre结尾那个，因为不用验证、没有权限，我们这个helloworld任何人都可以用浏览器看的。
+在build目录执行
 
-打开reghttpmethod.hpp 文件
+cmake ..  
+make
+ 
+将会看到行红色的字  
+<font color="#FF0000">You must cmake and make again because the .h header file has changed. </font>
 
-```c++
-#ifndef __HTTP_REGHTTPMETHOD_HPP
-#define __HTTP_REGHTTPMETHOD_HPP
+意识是框架自动生成了testhello.h文件内容，而且testhello函数也自动注册到common/autocontrolmethod.hpp文件中
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1200)
-#pragma once
-#endif // defined(_MSC_VER) && (_MSC_VER >= 1200)
-
-#include "httppeer.h"
-#include "testhello.h"
-namespace http
-{
-  void _inithttpmethodregto(std::map<std::string, regmethold_t> &methodcallback)
-  {
-    struct regmethold_t temp;
-    temp.pre = nullptr;
-    temp.regfun = testhello;
-    methodcallback.emplace("hello", temp);
-   }
-}
-#endif
-```
-
-
-_inithttpmethodregto 是框架运行时候调用这个函数，
-然后url映射到注册函数执行。
-
-
-regmethold_t 是一个结构体
-
-struct regmethold_t
-{
-   pre;
-   regfun;
-}
-
-两个成员都是回调变量
-
-pre表示执行regfun之前会执行，我们只输出hello world，所以 pre 设置为空
-
-temp.pre = nullptr;
-
-temp.regfun = testhello;
-
-regfun就是挂载刚才我们定义的函数 testhello
-
-testhello，要和control里面文件的函数对得上。
-
-
-methodcallback.emplace("hello", temp);
-
-注册到回调变量上，"hello" 表示urlpath，
-
-就是http://www.xxx.com/hello
-
-回调到我们testhello函数。
-
-
-现在所有工作准备完毕。
-
-# 3、执行
-开始编译了
-在项目目录build里面
-
-因为我们不用动态库，直接跟框架一起编译。
-
-在build目录执行cmake ..
+在build目录重新执行cmake ..
 重新加载 testhello.h 和testhello.cpp文件。
 
-如果不重新加载，编译会出错，找到不到testhello.cpp实现文件，但是testhello.h 是自动加上的
-
+如果不重新加载，编译会出错，找到不到testhello.h 定义函数
 执行
 
 cmake ..
 
-后再重新
-
 make
+
+现在所有工作准备完毕。
+
+# 3、执行
+
 
 完成后
 
