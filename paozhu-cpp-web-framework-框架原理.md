@@ -17,7 +17,7 @@ paozhu框架 使用两个线程池，一个是框架使用的解析协议，连�
 
 orm 模块是直接用paozhu_cli生成orm文件，解决了c++ 一些缺点，目前可以从数据库生成orm文件，支持mysql，因为网络公司都是用mysql多。
 
-数据库配置文件在conf目录 mysqlorm.conf 文件
+数据库配置文件在conf目录 orm.conf 文件
 提前建好数据库和表，在根目录运行paozhu_cli,选择m 可以进入orm 文件生成
 ```c++
 auto users = orm::cms::User();
@@ -25,7 +25,7 @@ auto users = orm::cms::User();
  users.sqlstring;
 ```
 
-orm 是命名空间，cms是数据库标签，在mysqlorm.conf 里面标注，用来隔离orm文件，这样数据库和另一个数据表名相同不会冲突。
+orm 是命名空间，cms是数据库标签，在orm.conf 里面标注，用来隔离orm文件，这样数据库和另一个数据表名相同不会冲突。
 
 User是表名，第一个字母大写，sql操作是链式操作。
 最后拼装sql。有一个字符安全过滤函数。
@@ -72,6 +72,7 @@ reghttpmethod_pre.hpp
 框架会传一个httppeer指针，里面可以取get post files header cookie session等值
 
 ```c++
+ //@urlpath(null,hello) 
  std::string testhello(std::shared_ptr<httppeer> peer)
       {
             httppeer &client = peer->getpeer();
@@ -80,7 +81,7 @@ reghttpmethod_pre.hpp
             return "";
       }
 ```
-
+`//@urlpath(null,hello)` 是注解功能，框架自动提取hello和testhello映射，这样url /hello可以访问了  
 client 是重载了输出符号，所以输出比较方便。
 
 client.output  是一个string 对象，所有输出都保存在这里。
