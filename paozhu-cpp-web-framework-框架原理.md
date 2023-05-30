@@ -18,7 +18,11 @@ paozhu框架 使用两个线程池，一个是框架使用的解析协议，连�
 orm 模块是直接用paozhu_cli生成orm文件，解决了c++ 一些缺点，目前可以从数据库生成orm文件，支持mysql，因为网络公司都是用mysql多。
 
 数据库配置文件在conf目录 orm.conf 文件
-提前建好数据库和表，在根目录运行paozhu_cli,选择m 可以进入orm 文件生成
+提前建好数据库和表，在根目录运行
+```
+./bin/paozhu_cli  
+```
+选择m 可以进入orm 文件生成
 ```c++
 auto users = orm::cms::User();
  users.where("name=", username).whereAnd("password=", md5string).limit(1).fetch();
@@ -38,8 +42,11 @@ users.data;
 # view
 html视图模块
 
-view 目录是原始html文件，在里面加上标签，然后paozhu_cli
-里面选择 v或f生成 cpp文件
+view 目录是原始html文件，在里面加上标签，然后  
+```
+./bin/paozhu_cli
+```  
+里面选择 v或f生成 cpp文件  
 
 v 是生成动态库
 
