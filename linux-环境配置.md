@@ -51,7 +51,7 @@ sudo apt install g++-10
 
 ```shell
  $ sudo apt install git
-
+ $ sudo apt install cmake  
 ```
 
 安装依赖库
