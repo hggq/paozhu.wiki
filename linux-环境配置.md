@@ -214,7 +214,11 @@ mysql -u root -p
 如果是系统 Fedora38 数据库是 MariaDB 直接用root权限进去改密码
 
 ```shell
-sudo mysql -u root -p
+# systemctl start mariadb
+# systemctl enable mariadb
+# systemctl status mariadb
+# sudo mysql -u root -p
+
 ```
 
 
