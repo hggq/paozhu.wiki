@@ -53,7 +53,7 @@ sudo apt install g++-10
  $ sudo apt install git
  $ sudo apt install cmake  
 ```
-如果是 Fedora 系统需要，这样才能编译上 -fsanitize=address
+如果是 Fedora 系统需要，这样才能编译上 `-fsanitize=address`
 
 ```shell
  $ sudo yum install libasan
