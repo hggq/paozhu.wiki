@@ -211,6 +211,12 @@ mysql -u root -p
 可以登陆了
 
 
+如果是系统 Fedora38 数据库是 MariaDB 直接用root权限进去改密码
+
+```shell
+sudo mysql -u root -p
+```
+
 
 我们写一个测试文件验证下
 ```shell
