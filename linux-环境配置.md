@@ -252,18 +252,18 @@ sudo ./bin/paozhu
 
 
 ---------------------------------------------
-##php-fpm 主要和配置
+##php-fpm 主要和配置  
+  
+File not found  
+或  
+Primary script unknown  
 
-File not found
-或
-Primary script unknown
+修改 /etc/php/8.1/pool.d/www.conf  
+listen = 127.0.0.1:9000  
 
-修改 /etc/php/8.1/pool.d/www.conf 
-listen = 127.0.0.1:9000
+user = 你用户名  
+group =你的组  
 
-user = 你用户名
-group =你的组 
-
-查看状态
-sudo systemctl status php8.1-fpm
-sudo systemctl restart php8.1-fpm
+查看状态  
+sudo systemctl status php8.1-fpm  
+sudo systemctl restart php8.1-fpm  
