@@ -3,6 +3,7 @@
 不知道怎么设置cmake，没有配出asio与boost asio 共存CMakeLists.txt
 
 如果你安装了boost asio 那么需要指定独立的asio地址，把独立asio放到paozhu项目下面,后面讲这么拷贝。
+框架目录下有一个asio.zip压缩包，新版兼容openssl3.0
 
 vendor
 
@@ -14,8 +15,6 @@ asio
 
 类似这样子
 
-现在CMakeLists.txt 在mac os没有问题但是我按照mac指定目录在linux没有作用。
-如果知道怎么配置可以告诉我，目前我只使用这种方式独立使用asio,因为asio需要，新版兼容openssl3.0
 
 #安装 gcc
  
@@ -66,43 +65,16 @@ sudo apt install libgd-dev
 sudo apt install qrencode libqrencode-dev
 
 sudo apt-get install openssl libssl-dev
-sudo apt install libasio-dev  //可能是旧版，下面安装是新版
-```
-如果是ubuntu22.04 可能asio比较新，但是还是安装1.22.1以上，主要是我们开启协程
-
-独立安装asio 1.22.1
-
-可以从asio官方下载，解压然后把include目录 拷到项目根目录并命名为asio
-
-打开按道理应该像gcc11一样可以 直接安装，我们可以手工安装包，打开下面网址, 1:1.22.1-1 点击前面小三角箭头
-https://launchpad.net/ubuntu/+source/asio
-
-会有很多包，我们直接下载 libasio-dev_1.22.1-1_all.deb  就可以了
-Package files
-```shell
-    asio_1.22.1-1.debian.tar.xz (5.9 KiB)
-    asio_1.22.1-1.dsc (2.6 KiB)
-    asio_1.22.1.orig.tar.bz2 (2.9 MiB)
-    libasio-dev_1.22.1-1_all.deb (404.6 KiB)
-    libasio-doc_1.22.1-1_all.deb (182.1 MiB)
 ```
 
-wget https://launchpad.net/ubuntu/+archive/primary/+files/libasio-dev_1.22.1-1_all.deb
-
- sudo dpkg -i libasio-dev_1.22.1-1_all.deb 
-
-```shell
-查看 $ cat /usr/include/asio/version.hpp
-是不是 1.22.1
-```
-也可以写一个测试文件testasio.cpp
+也可以在框架根目录写一个测试文件testasio.cpp
 ```shell
 $ g++ testasio.cpp
 ```
 
 testasio.cpp
 ```c++
-#include "asio.hpp"
+#include "asio/asio.hpp"
 #include <iostream>
 
 int main(){
@@ -110,14 +82,9 @@ int main(){
 	return 0;
 }
 ```
+应该输出,最好用asio 1.28以上 
+102800
 
-**把独立asio拷到框架目录下面**
-
-```shell
-mkdir /home/root/paozhu/asio //注意你下载框架地址
-cp -R /usr/include/asio /home/root/paozhu/asio/
-cp /usr/include/asio.hpp /home/root/paozhu/asio/
-```
 安装mysql8
 
 参考
@@ -283,3 +250,20 @@ sudo ./bin/paozhu
 
 需要80 等端口 必须管理员权限运行
 
+
+---------------------------------------------
+##php-fpm 主要和配置
+
+File not found
+或
+Primary script unknown
+
+修改 /etc/php/8.1/pool.d/www.conf 
+listen = 127.0.0.1:9000
+
+user = 你用户名
+group =你的组 
+
+查看状态
+sudo systemctl status php8.1-fpm
+sudo systemctl restart php8.1-fpm
