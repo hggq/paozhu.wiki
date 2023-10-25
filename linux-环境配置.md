@@ -252,7 +252,7 @@ sudo ./bin/paozhu
 
 
 ---------------------------------------------
-##php-fpm 主要和配置  
+##php-fpm 主要和配置##  
   
 File not found  
 或  
