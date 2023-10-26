@@ -259,16 +259,16 @@ sudo ./bin/paozhu
 ```
 sudo apt  install php-fpm php php-gd  
 sudo systemctl restart php8.1-fpm  
-netstat -anp 看看有没有9000端口
+netstat -an 看看有没有9000端口
 ```
 
 编辑paozhu conf/server.conf文件
-
+```
 isuse_php=1
 rewrite_php=/Users/hzq/Documents/www/thinkphp/public|index.php
 fastcgi_host=127.0.0.1
 fastcgi_port=9000
-
+```
 
 
 
