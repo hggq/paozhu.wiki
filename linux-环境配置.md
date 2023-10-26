@@ -248,12 +248,30 @@ conf 目录
 
 sudo ./bin/paozhu
 
-需要80 等端口 必须管理员权限运行
+需要80 等端口 必须管理员权限运行，打开浏览localhost可以看到也页面了。
 
 
 ---------------------------------------------
+============================================
+到此你已经配置完毕，如果你想php后端可以往下设置。
+
 ##php-fpm 主要和配置##  
-  
+```
+sudo apt  install php-fpm php php-gd  
+sudo systemctl restart php8.1-fpm  
+netstat -anp 看看有没有9000端口
+```
+
+编辑paozhu conf/server.conf文件
+
+isuse_php=1
+rewrite_php=/Users/hzq/Documents/www/thinkphp/public|index.php
+fastcgi_host=127.0.0.1
+fastcgi_port=9000
+
+
+
+
 File not found  
 或  
 Primary script unknown  
@@ -266,4 +284,3 @@ group =你的组
 
 查看状态  
 sudo systemctl status php8.1-fpm  
-sudo systemctl restart php8.1-fpm  
