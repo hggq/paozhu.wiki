@@ -256,9 +256,18 @@ sudo ./bin/paozhu
 到此你已经配置完毕，如果你想php后端可以往下设置。
 
 ##php-fpm 主要和配置##  
+
 ```
 sudo apt  install php-fpm php php-gd  
 sudo systemctl restart php8.1-fpm  
+```
+修改 /etc/php/8.1/pool.d/www.conf  
+listen = 127.0.0.1:9000  
+
+user = 你用户名  
+group =你的组  
+
+```
 netstat -an 看看有没有9000端口
 ```
 
@@ -270,18 +279,14 @@ fastcgi_host=127.0.0.1
 fastcgi_port=9000
 ```
 
-修改 /etc/php/8.1/pool.d/www.conf  
-listen = 127.0.0.1:9000  
 
-user = 你用户名  
-group =你的组  
 
 查看状态  
 sudo systemctl status php8.1-fpm  
 
-1 access denied 权限问题
+1 access denied 权限问题  
 使用chown -R 你用户名:你的组 目录  
-php.ini文件中. 
+php.ini文件中  
 cgi.fix_pathinfo=1：将0 改为 1
 
 
