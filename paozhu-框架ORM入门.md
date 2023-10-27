@@ -91,7 +91,7 @@ select db index:
 ```
 让我们选择数据库
 
-选择5就是刚才导入的，其他还没导入。为什么有两个相同，因为分读写链接，第一个默认是读，第二个是写。
+选择5就是刚才导入的，其他还没导入。为什么有两个相同，因为分读写链接，第一个默认是写（主库），第二个是读。
 
 ```shell
 select db index:5
@@ -165,29 +165,9 @@ orm目录，是orm基础文件。
 
 创建
 
-testmysql.h
-
 testmysql.cpp
 
 可以参考 框架 hello world文章
-
-testmysql.h
--------------
-```c++
-#pragma once
-#include <chrono>
-#include <thread>
-#include "httppeer.h"
-
-namespace http
-{
-
-   std::string testmysqlconnect(std::shared_ptr<httppeer> peer);
-  
-  
-}
-
-```
 
 testmysql.cpp
 -------------------
@@ -202,7 +182,7 @@ testmysql.cpp
 
 namespace http
 {
-
+   //@urlpath(null,testmysql)
    std::string testmysqlconnect(std::shared_ptr<httppeer> peer)
    {
       httppeer &client = peer->getpeer();
@@ -256,38 +236,9 @@ users.data;
  完整记录在users.record 这是一个vector数组。
  users.data.userid 就是字段访问方式。所以建数据表名和字段有要求，字段类型有8到9种，详细看orm模块
  
-# 5、注册挂载点
-    
- 打开common目录reghttpmethod.hpp文件
 
-  
-```c++
-#ifndef __HTTP_REGHTTPMETHOD_HPP
-#define __HTTP_REGHTTPMETHOD_HPP
-
-#if defined(_MSC_VER) && (_MSC_VER >= 1200)
-#pragma once
-#endif // defined(_MSC_VER) && (_MSC_VER >= 1200)
-
-#include "httppeer.h"
-#include "testhello.h"
-namespace http
-{
-  void _inithttpmethodregto(std::map<std::string, regmethold_t> &methodcallback)
-  {
-    struct regmethold_t temp;
-    temp.pre = nullptr;
-    temp.regfun = testhello;
-    methodcallback.emplace("hello", temp);
     
-    temp.regfun = testmysqlconnect;
-    methodcallback.emplace("testmysql", temp); 
-   }
-}
-#endif
-```
-    
-# 6、编译
+# 5、编译
 
 在项目目录build里面
 执行
