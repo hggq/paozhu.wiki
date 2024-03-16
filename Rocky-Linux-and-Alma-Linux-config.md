@@ -66,7 +66,7 @@ The subsequent steps will run with the existing configuration
 of the component.
 Using existing password for root.
 
-Estimated strength of the password: 100
+Estimated strength of the password: 100（very satisfied with this prompt）
 Change the password for root ? ((Press y|Y for Yes, any other key for No) : y
 
 By default, a MySQL installation has an anonymous user,
@@ -110,6 +110,8 @@ Success.
 All done! 
 ```
 
+Example of introducing cppcms database 
+
 ```
 #wget https://github.com/hggq/paozhu/archive/refs/heads/main.zip
 #unzip main.zip
@@ -117,11 +119,12 @@ All done!
 #vim paozhu/conf/server.conf
 
 #mysql -u root -p
-#use mysql;  
+
 #create database cppcms default character set utf8mb4 collate utf8mb4_general_ci;
 #use cppcms; 
 #source /root/paozhu/conf/cppcms.sql;
 
+#use mysql;  
 #create user 'cppcms'@'localhost' identified by 'JOcwjSI4Wbdx5R[s@588';  
 
 #GRANT ALL PRIVILEGES ON `cppcms`.* TO 'cppcms'@'localhost'; ALTER USER 'cppcms'@'localhost' ;   
