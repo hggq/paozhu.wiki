@@ -44,7 +44,7 @@ Created symlink /etc/systemd/system/multi-user.target.wants/mysqld.service → /
 
 #cat /var/log/mysqld.log
 
-find line
+find line get root temporary password 
 
 ```
 [Server] A temporary password is generated for root@localhost: brH0urPZ)adHp
@@ -118,6 +118,9 @@ All done!
 
 #mysql -u root -p
 #use mysql;  
+#create database cppcms default character set utf8mb4 collate utf8mb4_general_ci;
+#use cppcms; 
+#source /root/paozhu/conf/cppcms.sql;
 
 #create user 'cppcms'@'localhost' identified by 'JOcwjSI4Wbdx5R[s@588';  
 
